@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>365 Messages For You ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+    font-family:Segoe UI, sans-serif;
+  }
+
+  .card{
+    background:white;
+    width:90%;
+    max-width:420px;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 20px 40px rgba(0,0,0,.15);
+    text-align:center;
+  }
+
+  h1{
+    color:#ff2e63;
+  }
+
+  .day{
+    font-size:14px;
+    color:#777;
+    margin-bottom:15px;
+  }
+
+  .message{
+    font-size:18px;
+    line-height:1.6;
+    min-height:110px;
+    margin-bottom:25px;
+    color:#333;
+    background:#fff0f5;
+    padding:15px;
+    border-radius:12px;
+  }
+
+  button{
+    background:#ff2e63;
+    color:white;
+    border:none;
+    padding:12px 28px;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+  }
+
+  button:hover{
+    background:#ff1744;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>For You ❤️</h1>
+  <div class="day" id="dayText">Day 1 of 365</div>
+  <div class="message" id="messageText"></div>
+  <button onclick="nextMessage()">Next Message 💖</button>
+</div>
+
+<script>
+const messages = [
+"You make my world brighter.",
+"Your smile is my favorite sight.",
+"You make ordinary days feel special.",
+"Your laugh is my favorite sound.",
+"You have the kindest heart.",
+"You make me feel safe.",
+"You inspire me to be better.",
+"You are incredibly beautiful.",
+"Your eyes hold magic.",
+"You make happiness look easy.",
+"You are stronger than you realize.",
+"Your presence calms me.",
+"You make my life more colorful.",
+"You are wonderfully unique.",
+"You have an amazing personality.",
+"You make love feel effortless.",
+"You bring warmth wherever you go.",
+"You understand me like no one else.",
+"You are my comfort place.",
+"You make me proud every day.",
+"Your voice is soothing.",
+"You make me believe in dreams.",
+"You are my favorite notification.",
+"You make silence feel peaceful.",
+"You glow differently.",
+"You make my heart race.",
+"You are my safe haven.",
+"You make life worth celebrating.",
+"You make sadness fade away.",
+"You are my sunshine.",
+"You make love feel real.",
+"You are effortlessly charming.",
+"You make me feel lucky.",
+"You make everything better.",
+"You are pure magic.",
+"You make my heart smile.",
+"You are the sweetest soul.",
+"You are unbelievably caring.",
+"You make time stop.",
+"You are my favorite thought.",
+"You make every moment memorable.",
+"You are beautifully genuine.",
+"You make me feel complete.",
+"You have a mesmerizing presence.",
+"You make my heart peaceful.",
+"You are incredibly thoughtful.",
+"You make love feel like home.",
+"You are unforgettable.",
+"You make me excited for tomorrow.",
+"You are full of light.",
+"You make me feel chosen.",
+"You are my sweetest addiction.",
+"You make my dreams bigger.",
+"You are a masterpiece.",
+"You make me believe in destiny.",
+"You are my happiness.",
+"You make my world softer.",
+"You are incredibly precious.",
+"You make my life feel complete.",
+"You are wonderfully gentle.",
+"You make my heart full.",
+"You are beautifully strong.",
+"You make love feel simple.",
+"You are my favorite blessing.",
+"You make my heart glow.",
+"You are deeply special.",
+"You make me feel understood.",
+"You are amazingly warm.",
+"You make life feel magical.",
+"You are incredibly lovable.",
+"You make me feel important.",
+"You are my sweetest dream.",
+"You make my heart skip beats.",
+"You are naturally amazing.",
+"You make everything feel lighter.",
+"You are endlessly fascinating.",
+"You make love feel timeless.",
+"You are incredibly radiant.",
+"You make my life more meaningful.",
+"You are wonderfully graceful.",
+"You make my world peaceful.",
+"You are stunning inside and out.",
+"You make my heart melt.",
+"You are beautifully rare.",
+"You make me smile without trying.",
+"You are my favorite person.",
+"You make love feel endless.",
+"You are incredibly captivating.",
+"You make my soul happy.",
+"You are genuinely perfect to me.",
+"You make my life shine.",
+"You are effortlessly lovable.",
+"You make my heart dance.",
+"You are beautifully genuine.",
+"You make every day worth it.",
+"You are incredibly special.",
+"You make my heart peaceful.",
+"You are my daily happiness.",
+"You make me fall for you daily.",
+"You are absolutely amazing.",
+"You make my heart feel safe.",
+"You are my favorite feeling.",
+"You make my life brighter.",
+"You are truly inspiring.",
+"You make me believe in love.",
+"You are wonderfully lovable.",
+"You make my heart warm.",
+"You are incredibly charming.",
+"You make everything feel possible.",
+"You are my dream come true.",
+"You make me feel alive.",
+"You are deeply beautiful.",
+"You make love feel magical.",
+"You are wonderfully sweet.",
+"You make my heart glow.",
+"You are amazingly caring.",
+"You make my world beautiful.",
+"You are my forever favorite.",
+"You make my soul smile.",
+"You are perfectly imperfect.",
+"You make my heart flutter.",
+"You are beautifully kind.",
+"You make life sweeter.",
+"You are incredibly thoughtful.",
+"You make my heart peaceful.",
+"You are wonderfully special.",
+"You make love feel natural.",
+"You are effortlessly stunning.",
+"You make my days brighter.",
+"You are deeply precious.",
+"You make my heart calm.",
+"You are incredibly warm.",
+"You make life feel exciting.",
+"You are my heart’s favorite place.",
+"You make me smile constantly.",
+"You are wonderfully amazing.",
+"You make love feel safe.",
+"You are incredibly genuine.",
+"You make my world better.",
+"You are beautifully unforgettable.",
+"You make my heart full of joy.",
+"You are my sweetest thought.",
+"You make everything feel peaceful.",
+"You are deeply charming.",
+"You make my heart soft.",
+"You are wonderfully loving.",
+"You make love feel eternal.",
+"You are absolutely mesmerizing.",
+"You make my soul peaceful.",
+"You are incredibly beautiful to me.",
+"You make my heart sing.",
+"You are my daily joy.",
+"You make life feel like a fairy tale.",
+"You are wonderfully bright.",
+"You make my heart lighter.",
+"You are deeply lovable.",
+"You make my world sparkle.",
+"You are amazingly supportive.",
+"You make my heart glow with happiness.",
+"You are beautifully comforting.",
+"You make love feel adventurous.",
+"You are incredibly sweet to me.",
+"You make my heart peaceful and excited at the same time.",
+"You are my sweetest comfort.",
+"You make everything feel right.",
+"You are wonderfully enchanting.",
+"You make my soul shine.",
+"You are beautifully loving.",
+"You make my heart happy in ways I can’t explain.",
+"You are incredibly precious to me.",
+"You make my world feel safe.",
+"You are effortlessly magical.",
+"You make my heart bloom.",
+"You are deeply wonderful.",
+"You make love feel poetic.",
+"You are my favorite miracle.",
+"You make my heart glow brighter every day.",
+"You are beautifully extraordinary.",
+"You make my soul feel calm.",
+"You are amazingly delightful.",
+"You make my life feel complete.",
+"You are my sweetest melody.",
+"You make my heart feel treasured.",
+"You are incredibly graceful.",
+"You make love feel powerful.",
+"You are wonderfully soft-hearted.",
+"You make my heart feel at home.",
+"You are deeply attractive in every way.",
+"You make my world peaceful and exciting.",
+"You are incredibly charming to me.",
+"You make my heart float.",
+"You are beautifully radiant.",
+"You make love feel effortless and deep.",
+"You are wonderfully lovable in every mood.",
+"You make my heart beat happier.",
+"You are deeply inspiring.",
+"You make my soul dance quietly.",
+"You are amazingly caring toward me.",
+"You make my heart rest peacefully.",
+"You are my forever happiness.",
+"You make my heart bloom like spring.",
+"You are my favorite daydream.",
+"You make my life feel softer and kinder.",
+"You are beautifully irreplaceable.",
+"You make my soul feel warm and safe.",
+"You are the sweetest chapter of my life.",
+"You make my heart smile even on bad days.",
+"You are deeply mesmerizing to me.",
+"You make love feel endless and calm.",
+"You are my favorite blessing in disguise.",
+"You make my heart glow in silence.",
+"You are wonderfully unforgettable.",
+"You make my life feel magical without trying.",
+"You are incredibly comforting to be around.",
+"You make my heart skip in the cutest way.",
+"You are beautifully gentle with my feelings.",
+"You make love feel warm and safe.",
+"You are amazingly perfect to me.",
+"You make my world glow brighter.",
+"You are my sweetest forever wish.",
+"You make my heart rest peacefully beside you.",
+"You are deeply beautiful in ways words can’t hold.",
+"You make my soul feel lighter every day.",
+"You are wonderfully caring and soft.",
+"You make my life feel like poetry.",
+"You are incredibly radiant in your own way.",
+"You make my heart hum with happiness.",
+"You are my calm in chaos.",
+"You make love feel like home and adventure together.",
+"You are beautifully unforgettable in every moment.",
+"You make my heart grow fonder daily.",
+"You are deeply sweet and genuine.",
+"You make my world sparkle with joy.",
+"You are amazingly warm to my heart.",
+"You make my soul feel complete.",
+"You are my sweetest comfort zone.",
+"You make my heart feel full and peaceful.",
+"You are wonderfully magical in my eyes.",
+"You make love feel simple and deep.",
+"You are incredibly precious in my life.",
+"You make my heart glow quietly.",
+"You are beautifully kind to everyone around you.",
+"You make my life brighter just by existing.",
+"You are deeply lovable in every little way.",
+"You make my soul feel hugged.",
+"You are amazingly thoughtful and caring.",
+"You make my heart flutter unexpectedly.",
+"You are my sweetest reality.",
+"You make my world feel warm and alive.",
+"You are wonderfully fascinating to me.",
+"You make my heart sing silently.",
+"You are beautifully strong and gentle at once.",
+"You make love feel dreamy and real.",
+"You are incredibly calming to my soul.",
+"You make my heart glow like sunset light.",
+"You are deeply charming in your natural way.",
+"You make my life feel full of colors.",
+"You are my favorite happiness story.",
+"You make my heart feel safe in your presence.",
+"You are wonderfully lovely every single day.",
+"You make my world feel magical without effort.",
+"You are amazingly graceful in everything you do.",
+"You make my soul feel peaceful and bright.",
+"You are beautifully special to me.",
+"You make my heart melt with just your presence.",
+"You are deeply meaningful in my life.",
+"You make love feel calm and exciting together.",
+"You are incredibly precious beyond words.",
+"You make my heart bloom slowly and sweetly.",
+"You are my sweetest peace.",
+"You make my world shine brighter every moment.",
+"You are wonderfully unforgettable to my heart.",
+"You make my soul feel safe and loved.",
+"You are amazingly beautiful in spirit and heart.",
+"You make my heart smile quietly.",
+"You are deeply warm and comforting.",
+"You make my life feel lighter and happier.",
+"You are beautifully enchanting in your presence.",
+"You make my heart glow softly.",
+"You are my favorite forever feeling.",
+"You make love feel timeless and peaceful.",
+"You are incredibly lovable in every mood and moment.",
+"You make my world feel calm and joyful.",
+"You are wonderfully rare and special.",
+"You make my heart dance gently.",
+"You are deeply magical in my life.",
+"You make my soul feel alive and safe.",
+"You are amazingly comforting to my heart.",
+"You make my life feel beautifully complete.",
+"You are my sweetest safe place.",
+"You make my heart feel treasured and loved.",
+"You are beautifully genuine and pure.",
+"You make my world glow with happiness.",
+"You are deeply unforgettable to my soul.",
+"You make my heart bloom in quiet joy.",
+"You are wonderfully loving and soft-hearted.",
+"You make my life feel poetic and calm.",
+"You are incredibly delightful in every way.",
+"You make my heart feel at peace with love.",
+"You are my forever favorite dream.",
+"You make my world sparkle every day.",
+"You are deeply lovable beyond words.",
+"You make my soul glow with happiness.",
+"You are wonderfully warm and bright.",
+"You make my heart feel safe and excited together.",
+"You are beautifully unforgettable in every little thing you do.",
+"You make my life sweeter with your presence.",
+"You are amazingly special to my heart.",
+"You make my heart hum with love quietly.",
+"You are deeply comforting and precious to me.",
+"You make my world feel magical and calm.",
+"You are my sweetest forever blessing.",
+"You make my heart glow with pure happiness.",
+"You are wonderfully charming and radiant.",
+"You make my soul feel complete beside you.",
+"You are beautifully strong and loving.",
+"You make my life feel warm and peaceful.",
+"You are incredibly gentle with my heart.",
+"You make my heart flutter in the sweetest way.",
+"You are deeply magical in my eyes.",
+"You make my world brighter and softer.",
+"You are wonderfully delightful and kind.",
+"You make my soul smile every single day.",
+"You are beautifully precious in my life.",
+"You make my heart bloom with love.",
+"You are amazingly genuine and caring.",
+"You make my world feel calm and exciting together.",
+"You are my sweetest happy place.",
+"You make my heart feel full of dreams.",
+"You are deeply unforgettable in my story.",
+"You make my life feel like a beautiful song.",
+"You are wonderfully loving beyond measure.",
+"You make my soul glow warmly.",
+"You are beautifully enchanting to me.",
+"You make my heart feel light and peaceful.",
+"You are incredibly lovable and rare.",
+"You make my world feel safe and bright.",
+"You are deeply meaningful to my happiness.",
+"You make my heart dance in quiet joy.",
+"You are wonderfully special in every moment.",
+"You make my life feel complete with your presence.",
+"You are amazingly warm to my soul.",
+"You make my heart glow like morning sunlight.",
+"You are beautifully unforgettable to my heart.",
+"You make my world sparkle with love.",
+"You are deeply sweet and charming.",
+"You make my soul feel hugged by love.",
+"You are wonderfully comforting to me.",
+"You make my heart bloom in peaceful happiness.",
+"You are incredibly radiant in my life.",
+"You make my world feel poetic and magical.",
+"You are beautifully loving in every way.",
+"You make my heart feel calm and joyful together.",
+"You are deeply precious in my life story.",
+"You make my soul glow brighter every day.",
+"You are wonderfully mesmerizing to me.",
+"You make my heart smile endlessly.",
+"You are amazingly special beyond words.",
+"You make my world feel full of love and peace.",
+"You are beautifully irreplaceable in my heart.",
+"You make my life feel like the sweetest dream.",
+"You are deeply loved by me every moment.",
+"You make my soul feel calm, safe, and happy.",
+"You are my favorite forever feeling.",
+"You make my heart choose you every single day."
+];
+
+let index = 0;
+document.getElementById("messageText").textContent = messages[0];
+
+function nextMessage(){
+  if(index < messages.length - 1){
+    index++;
+    document.getElementById("messageText").textContent = messages[index];
+    document.getElementById("dayText").textContent =
+      "Day " + (index + 1) + " of " + messages.length;
+  } else {
+    alert("All 365 messages completed ❤️");
+  }
+}
+</script>
+
+</body>
+</html>
