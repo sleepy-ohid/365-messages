@@ -40,25 +40,45 @@
     font-size:18px;
     line-height:1.6;
     min-height:110px;
-    margin-bottom:25px;
+    margin-bottom:20px;
     color:#333;
     background:#fff0f5;
     padding:15px;
     border-radius:12px;
   }
 
+  input{
+    width:100%;
+    padding:10px;
+    border-radius:20px;
+    border:1px solid #ccc;
+    margin-bottom:10px;
+    font-size:16px;
+    text-align:center;
+  }
+
   button{
+    width:100%;
     background:#ff2e63;
     color:white;
     border:none;
-    padding:12px 28px;
+    padding:12px;
     border-radius:30px;
     font-size:16px;
     cursor:pointer;
+    margin-top:8px;
+  }
+
+  button.random{
+    background:#6a1b9a;
+  }
+
+  button.search{
+    background:#009688;
   }
 
   button:hover{
-    background:#ff1744;
+    opacity:0.9;
   }
 </style>
 </head>
@@ -69,7 +89,13 @@
   <h1>For You ❤️</h1>
   <div class="day" id="dayText">Day 1 of 365</div>
   <div class="message" id="messageText"></div>
+
+  <!-- Search Day -->
+  <input type="number" id="dayInput" placeholder="Enter day (1–365)">
+  <button class="search" onclick="goToDay()">Go to Day 🔍</button>
+
   <button onclick="nextMessage()">Next Message 💖</button>
+  <button class="random" onclick="randomMessage()">Random Day 🎲</button>
 </div>
 
 <script>
@@ -442,17 +468,43 @@ const messages = [
 ];
 
 let index = 0;
-document.getElementById("messageText").textContent = messages[0];
+
+const messageText = document.getElementById("messageText");
+const dayText = document.getElementById("dayText");
+const dayInput = document.getElementById("dayInput");
+
+function updateUI(){
+  messageText.textContent = messages[index];
+  dayText.textContent = "Day " + (index + 1) + " of " + messages.length;
+}
+
+updateUI();
 
 function nextMessage(){
   if(index < messages.length - 1){
     index++;
-    document.getElementById("messageText").textContent = messages[index];
-    document.getElementById("dayText").textContent =
-      "Day " + (index + 1) + " of " + messages.length;
+    updateUI();
   } else {
     alert("All 365 messages completed ❤️");
   }
+}
+
+function randomMessage(){
+  index = Math.floor(Math.random() * messages.length);
+  updateUI();
+}
+
+function goToDay(){
+  const day = parseInt(dayInput.value);
+
+  if(isNaN(day) || day < 1 || day > messages.length){
+    alert("Please enter a valid day between 1 and " + messages.length);
+    return;
+  }
+
+  index = day - 1;
+  updateUI();
+  dayInput.value = "";
 }
 </script>
 
